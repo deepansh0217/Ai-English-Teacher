@@ -4,10 +4,18 @@ import sqlite3
 import os
 from pathlib import Path
 from uuid import uuid4
+from dotenv import load_dotenv
 
-# Render's persistent disks are mounted outside the application directory.
-# Set DATA_DIR=/var/data there; locally we keep the existing ./data location.
-DATA_DIR = Path(os.getenv("DATA_DIR", Path(__file__).resolve().parent / "data"))
+load_dotenv()
+
+# Render disks are mounted at /var/data. Prefer that mounted directory when it
+# exists, while keeping DATA_DIR as an explicit override and ./data locally.
+DEFAULT_DATA_DIR = (
+    Path("/var/data")
+    if Path("/var/data").is_dir()
+    else Path(__file__).resolve().parent / "data"
+)
+DATA_DIR = Path(os.getenv("DATA_DIR") or DEFAULT_DATA_DIR)
 DB_PATH = DATA_DIR / "english_teacher.db"
 
 

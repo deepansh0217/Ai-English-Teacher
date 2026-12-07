@@ -1,7 +1,6 @@
 
 import os
 import sqlite3
-from pathlib import Path
 from typing import Annotated
 from typing_extensions import TypedDict
 
@@ -18,6 +17,7 @@ import json
 from langchain_core.messages import HumanMessage
 
 from lessons import get_lesson
+from database import DB_PATH
 
 load_dotenv()
 
@@ -178,7 +178,6 @@ showing the learner, so never mention it.
 </state>
 Set "advance" only when last_score_percent >= 80 from real exercise results.
 """
-
 
 
 QUIZ_PROMPT = """
@@ -457,14 +456,12 @@ def build_graph():
 
 
 
-    # Share the same configurable database path as database.py. A Render
-    # persistent disk should be mounted at /var/data with DATA_DIR=/var/data.
-    data_dir = Path(os.getenv("DATA_DIR", Path(__file__).resolve().parent / "data"))
-    data_dir.mkdir(parents=True, exist_ok=True)
+    # Use exactly the same file for app data and LangGraph chat checkpoints.
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     # Keep this connection open for the lifetime of the app.
     connection = sqlite3.connect(
-        str(data_dir / "english_teacher.db"),
+        str(DB_PATH),
         check_same_thread=False,
         timeout=30,
     )
