@@ -557,11 +557,14 @@ def build_graph():
 
 
 
-    Path("data").mkdir(exist_ok=True)
+    # Share the same configurable database path as database.py. A Render
+    # persistent disk should be mounted at /var/data with DATA_DIR=/var/data.
+    data_dir = Path(os.getenv("DATA_DIR", Path(__file__).resolve().parent / "data"))
+    data_dir.mkdir(parents=True, exist_ok=True)
 
     # Keep this connection open for the lifetime of the app.
     connection = sqlite3.connect(
-        "data/english_teacher.db",
+        str(data_dir / "english_teacher.db"),
         check_same_thread=False,
         timeout=30,
     )
