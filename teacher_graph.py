@@ -127,10 +127,10 @@ Zero Level:
 Start from Stage 1.
 
 Beginner:
-Start from Stage 2, after checking basic foundations.
+Start from Stage 2, .
 
 Intermediate:
-Start from Stage 3, after a short assessment.
+Start from Stage 3.
 
 Advanced:
 Assess existing knowledge and begin from Stage 4
